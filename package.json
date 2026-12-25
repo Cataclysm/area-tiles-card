@@ -1,0 +1,14 @@
+{
+  "name": "area-tiles-card",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Home Assistant dashboard card: a small tile per area with temperature, humidity and mini chips, grouped by floor",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/test-areas.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^26.0.0"
+  }
+}
