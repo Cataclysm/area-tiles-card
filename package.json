@@ -6,7 +6,7 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "test": "node tests/test-areas.mjs"
+    "test": "node tests/test-areas.mjs && node tests/test-design.mjs"
   },
   "devDependencies": {
     "jsdom": "^26.0.0"

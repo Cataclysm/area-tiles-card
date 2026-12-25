@@ -16,6 +16,7 @@ an open window.
 - Works without configuration: it shows your areas and floors and finds lamps, sensors, thermostats and locks by itself.
 - Chips appear only while they matter. The chip for the lamps is filled as far as they are bright, in their mean colour.
 - Your own chips for anything else in an area, such as fans, covers or bad air.
+- When nothing in any area answers, the header says offline, not that everything is off.
 - A click on a tile runs an action of your choice, for example opens the room's view or pop-up.
 - Visual editor for the basics. English and German texts built in, other languages use English.
 - One JavaScript file, no build step.
@@ -166,6 +167,9 @@ npm test
 ```
 
 The tests run the card in [jsdom](https://github.com/jsdom/jsdom) with a fake Home Assistant.
+
+`tests/test-design.mjs` checks the design rules these cards share with the other Cataclysm cards: one type scale, colours from
+the theme with a default, clickable things that light up under the pointer, nothing nudged into place by pixels.
 
 ## Licence
 
