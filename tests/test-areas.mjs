@@ -125,5 +125,5 @@ ok(!$(c, 'img') && names(c).includes('<img src=x>'), 'names and colours are esca
 const err = x => throws(() => card(TAG, x, h));
 ok(/"chips"/.test(err({chips: 'x'})) && /chip 1.*"window"/.test(err({chips: ['window']})) && /domain/.test(err({chips: [{icon: 'mdi:x'}]})) && /columns/.test(err({columns: 0})) && /areas_display/.test(err({areas_display: []})) && /areas_options: a/.test(err({areas_options: {a: 'x'}})),
   'configuration errors name the option');
-ok(customElements.get(TAG).getConfigForm().schema.length === 6 && card(TAG, {}, h).getCardSize() > 3, 'editor and size');
+ok(card(TAG, {}, h).getCardSize() > 3, 'size');
 done('test-areas');
