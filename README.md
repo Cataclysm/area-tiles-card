@@ -18,7 +18,7 @@ an open window.
 - Your own chips for anything else in an area, such as fans, covers or bad air.
 - When nothing in any area answers, the header says offline, not that everything is off.
 - A click on a tile runs an action of your choice, for example opens the room's view or pop-up.
-- Visual editor for the basics. English and German texts built in, other languages use English.
+- Visual editor for every option. English and German texts built in, other languages use English.
 - One JavaScript file, no build step.
 
 <!-- ha-marketplace:exclude-start -->
