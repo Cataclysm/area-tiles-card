@@ -11,7 +11,7 @@
   // ---- texts: English and German built in, every other language uses English ---------------------------------
   const TEXT = {
     en: {
-      title: 'Areas', other: 'Other', active: '{n} active', light1: '1 light on', lightN: '{n} lights on', heat1: '1 heating', heatN: '{n} heating',
+      title: 'Areas', offline: 'offline', other: 'Other', active: '{n} active', light1: '1 light on', lightN: '{n} lights on', heat1: '1 heating', heatN: '{n} heating',
       cool1: '1 cooling', coolN: '{n} cooling', none: 'No areas with entities found. Assign your devices to areas under Settings → Areas.',
       water: 'Water detected', windows: 'Window open', doors: 'Door open', locks: 'Unlocked', heating: 'Heating', cooling: 'Cooling', lights: 'Light',
       motion: 'Motion', presence: 'Occupied', media: 'Playing',
@@ -19,7 +19,7 @@
       cfgColumns: '"columns" must be a whole number from 1 to 6',
     },
     de: {
-      title: 'Bereiche', other: 'Sonstige', active: '{n} aktiv', light1: '1 Licht an', lightN: '{n} Lichter an', heat1: '1 heizt', heatN: '{n} heizen',
+      title: 'Bereiche', offline: 'offline', other: 'Sonstige', active: '{n} aktiv', light1: '1 Licht an', lightN: '{n} Lichter an', heat1: '1 heizt', heatN: '{n} heizen',
       cool1: '1 kühlt', coolN: '{n} kühlen', none: 'Keine Bereiche mit Entitäten gefunden. Geräte unter Einstellungen → Bereiche zuordnen.',
       water: 'Wasser erkannt', windows: 'Fenster offen', doors: 'Tür offen', locks: 'Nicht abgeschlossen', heating: 'Heizt', cooling: 'Kühlt', lights: 'Licht',
       motion: 'Bewegung', presence: 'Anwesend', media: 'Wiedergabe',
@@ -296,7 +296,8 @@ ha-card.in-box { padding-top:10px; }   /* the header is the box's */
       const groups = this._ix.groups.map(g => ({...g, areas: g.areas.map(a => this._area(a))})), all = groups.flatMap(g => g.areas);
       const sum = type => all.reduce((n, a) => n + (a.chips.find(x => x.k.type === type)?.on.length || 0), 0), rooms = type => all.filter(a => a.chips.some(x => x.k.type === type)).length;
       const has = type => c.chips.some(k => k.type === type), nl = sum('lights'), nh = rooms('heating'), nc = rooms('cooling');
-      const head = this._header(!all.length ? '' : [c.chips.some(k => k.active) ? T('active', {n: all.filter(a => a.active).length}) : '',
+      const lost = this._ix.ids.length && this._ix.ids.every(id => gone(h.states[id]));      // nothing answers: that is not "0 active"
+      const head = this._header(!all.length ? '' : lost ? T('offline') : [c.chips.some(k => k.active) ? T('active', {n: all.filter(a => a.active).length}) : '',
         has('lights') ? T(nl === 1 ? 'light1' : 'lightN', {n: nl}) : '', nh ? T(nh === 1 ? 'heat1' : 'heatN', {n: nh}) : '', nc ? T(nc === 1 ? 'cool1' : 'coolN', {n: nc}) : ''].filter(Boolean).join(' · '));
       if (!all.length) return `${head}<div class="none">${esc(T('none'))}</div>`;
 
